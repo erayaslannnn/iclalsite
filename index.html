@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sana Bir Mesajım Var</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* SLIDESHOW */
+
+.slideshow{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:opacity 2s;
+}
+
+.slide.active{
+opacity:1;
+}
+
+/* ORTAK EKRAN */
+
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+#countdown{
+font-size:50px;
+margin-bottom:30px;
+}
+
+button{
+padding:20px 50px;
+font-size:22px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+display:none;
+}
+
+#mesaj{
+font-size:50px;
+opacity:0;
+transition:1s;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="slideshow">
+<img src="foto1.jpeg" class="slide active">
+<img src="foto2.jpeg" class="slide">
+<img src="foto3.jpeg" class="slide">
+</div>
+
+<div class="container">
+
+<div id="countdown">3</div>
+
+<button onclick="sevgi()">Bana Bas</button>
+
+<div id="mesaj">❤️ Seni Çok Seviyorum ❤️</div>
+
+</div>
+
+<audio id="muzik" src="muzik.mp3"></audio>
+
+<script>
+
+/* FOTOĞRAF SLIDESHOW */
+
+let slides=document.querySelectorAll(".slide")
+let index=0
+
+setInterval(()=>{
+
+slides[index].classList.remove("active")
+
+index=(index+1)%slides.length
+
+slides[index].classList.add("active")
+
+},4000)
+
+/* GERİ SAYIM */
+
+let sayi=3
+
+let interval=setInterval(()=>{
+
+sayi--
+
+if(sayi==0){
+
+document.getElementById("countdown").innerHTML="❤️"
+
+clearInterval(interval)
+
+document.querySelector("button").style.display="block"
+
+}else{
+
+document.getElementById("countdown").innerHTML=sayi
+
+}
+
+},1000)
+
+/* BUTON */
+
+function sevgi(){
+
+document.getElementById("mesaj").style.opacity=1
+
+document.getElementById("muzik").play()
+
+}
+
+</script>
+
+</body>
+</html>
