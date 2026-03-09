@@ -1,153 +1,362 @@
 <!DOCTYPE html>
-
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sana Bir Mesajım Var</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sana Bir Mesajım Var</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      width: 100%;
+      height: 100vh;
+      background-color: #800020;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
-<style>
+    /* GERİ SAYIM EKRANI */
+    #countdownSection {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 150px;
+      font-weight: bold;
+      color: white;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s;
+    }
 
-body{
-margin:0;
-font-family:Arial;
-overflow:hidden;
-color:white;
-text-align:center;
-}
+    #countdownSection.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
-/* SLIDESHOW */
+    #countdownNumber {
+      animation: pulse 1s ease-in-out;
+    }
 
-.slideshow{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-z-index:-1;
-}
+    @keyframes pulse {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.2);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
 
-.slide{
-position:absolute;
-width:100%;
-height:100%;
-object-fit:cover;
-opacity:0;
-transition:opacity 2s;
-}
+    /* MESAJ EKRANI */
+    #messageSection {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s;
+    }
 
-.slide.active{
-opacity:1;
-}
+    #messageSection.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
-/* ORTAK EKRAN */
+    #message {
+      font-size: 80px;
+      font-weight: bold;
+      color: #ff1493;
+      text-shadow: 0 0 30px rgba(255, 20, 147, 0.8);
+      animation: fadeInScale 1.5s ease-out;
+    }
 
-.container{
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-}
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
 
-#countdown{
-font-size:50px;
-margin-bottom:30px;
-}
+    /* KALPLER */
+    .heart {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      font-size: 40px;
+      line-height: 40px;
+      pointer-events: none;
+      z-index: 99;
+    }
 
-button{
-padding:20px 50px;
-font-size:22px;
-border:none;
-border-radius:30px;
-background:#ff4d6d;
-color:white;
-cursor:pointer;
-display:none;
-}
+    @keyframes heartFall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
 
-#mesaj{
-font-size:50px;
-opacity:0;
-transition:1s;
-margin-top:20px;
-}
+    /* FOTOĞRAF SLIDESHOW */
+    #photoSection {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s;
+    }
 
-</style>
+    #photoSection.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
+    .photo {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .photo.active {
+      opacity: 1;
+    }
+
+    /* BAŞLANGIÇ EKRANI */
+    #mainScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #800020;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+      transition: opacity 0.5s;
+    }
+
+    #mainScreen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #button {
+      padding: 30px 80px;
+      font-size: 32px;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      background-color: #ff69b4;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    #button:hover {
+      background-color: #ff1493;
+      transform: scale(1.1);
+      box-shadow: 0 10px 40px rgba(255, 20, 147, 0.6);
+    }
+
+    #button:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 768px) {
+      #button {
+        padding: 20px 40px;
+        font-size: 22px;
+      }
+
+      #message {
+        font-size: 36px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      #countdownSection {
+        font-size: 80px;
+      }
+
+      .heart {
+        font-size: 28px;
+      }
+    }
+
+  </style>
 </head>
-
 <body>
 
-<div class="slideshow">
-<img src="foto1.jpeg" class="slide active">
-<img src="foto2.jpeg" class="slide">
-<img src="foto3.jpeg" class="slide">
-</div>
+  <!-- BAŞLANGIÇ EKRANI -->
+  <div id="mainScreen">
+    <button id="button">Bana Bas</button>
+  </div>
 
-<div class="container">
+  <!-- GERİ SAYIM EKRANI -->
+  <div id="countdownSection">
+    <div id="countdownNumber">3</div>
+  </div>
 
-<div id="countdown">3</div>
+  <!-- MESAJ EKRANI -->
+  <div id="messageSection">
+    <div id="message">Seni Seviyorum Otistiğim❤️</div>
+  </div>
 
-<button onclick="sevgi()">Bana Bas</button>
+  <!-- FOTOĞRAF SLIDESHOW -->
+  <div id="photoSection">
+    <img src="foto5.jpg" class="photo active">
+    <img src="foto6.jpg" class="photo">
+    <img src="foto7.jpg" class="photo">
+  </div>
 
-<div id="mesaj">❤️ Seni Çok Seviyorum ❤️</div>
+  <!-- MÜZİK -->
+  <audio id="music" src="muzik.mp3" volume="0"></audio>
 
-</div>
+  <script>
+    const button = document.getElementById('button');
+    const mainScreen = document.getElementById('mainScreen');
+    const countdownSection = document.getElementById('countdownSection');
+    const countdownNumber = document.getElementById('countdownNumber');
+    const messageSection = document.getElementById('messageSection');
+    const photoSection = document.getElementById('photoSection');
+    const photos = document.querySelectorAll('.photo');
+    const music = document.getElementById('music');
 
-<audio id="muzik" src="muzik.mp3"></audio>
+    let countdownValue = 3;
 
-<script>
+    // MÜZİK FADE-IN FONKSIYONU
+    function fadeInMusic() {
+      music.volume = 0;
+      music.play();
 
-/* FOTOĞRAF SLIDESHOW */
+      let volume = 0;
 
-let slides=document.querySelectorAll(".slide")
-let index=0
+      const fade = setInterval(() => {
+        volume += 0.02;
+        music.volume = volume;
 
-setInterval(()=>{
+        if (volume >= 1) {
+          music.volume = 1;
+          clearInterval(fade);
+        }
 
-slides[index].classList.remove("active")
+      }, 200);
+    }
 
-index=(index+1)%slides.length
+    // BUTON TIKLANDI
+    button.addEventListener('click', function() {
+      document.documentElement.requestFullscreen?.();
+      mainScreen.classList.add('hidden');
+      fadeInMusic();
+      startCountdown();
+    });
 
-slides[index].classList.add("active")
+    // GERİ SAYIM BAŞLAT
+    function startCountdown() {
+      countdownSection.classList.add('active');
+      countdownValue = 3;
 
-},4000)
+      const countdownInterval = setInterval(() => {
+        countdownNumber.textContent = countdownValue;
+        countdownValue--;
 
-/* GERİ SAYIM */
+        if (countdownValue < 0) {
+          clearInterval(countdownInterval);
+          countdownSection.classList.remove('active');
+          showMessage();
+        }
+      }, 1000);
+    }
 
-let sayi=3
+    // MESAJ VE KALPLER GÖSTER
+    function showMessage() {
+      messageSection.classList.add('active');
+      createHearts();
 
-let interval=setInterval(()=>{
+      // 3 saniye sonra fotoğrafları göster
+      setTimeout(() => {
+        messageSection.classList.remove('active');
+        showPhotos();
+      }, 3000);
+    }
 
-sayi--
+    // UÇAN KALPLER YARATMA
+    function createHearts() {
 
-if(sayi==0){
+  setInterval(() => {
 
-document.getElementById("countdown").innerHTML="❤️"
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '❤️';
 
-clearInterval(interval)
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.top = '-20px';
 
-document.querySelector("button").style.display="block"
+    heart.style.animation = `heartFall ${3 + Math.random() * 2}s linear forwards`;
 
-}else{
+    document.body.appendChild(heart);
 
-document.getElementById("countdown").innerHTML=sayi
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+
+  }, 200);
 
 }
+    
 
-},1000)
+    // FOTOĞRAFLAR GÖSTER
+    function showPhotos() {
+      photoSection.classList.add('active');
+      let currentPhotoIndex = 0;
 
-/* BUTON */
+      setInterval(() => {
+        photos[currentPhotoIndex].classList.remove('active');
+        currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+        photos[currentPhotoIndex].classList.add('active');
+      }, 2500);
+    }
 
-function sevgi(){
-
-document.getElementById("mesaj").style.opacity=1
-
-document.getElementById("muzik").play()
-
-}
-
-</script>
+  </script>
 
 </body>
 </html>
